@@ -122,3 +122,87 @@ body.woocommerce-account #live-life-affiliate-fields {
 body.woocommerce-account .live-life-affiliate-opt-in {
   margin-top: -0.75rem;
 }
+
+/* Affiliate tab (not yet an affiliate): the plugin's become-affiliate form and status screens */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote'] {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(1.6em + 1.5rem + 2px);
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #3d2418;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote']:focus {
+  border-color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit'],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: transparent;
+  background-image: linear-gradient(to right in oklab, var(--color-primary) 0%, var(--color-primary) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit'] {
+  width: 100%;
+  padding: 1rem 2rem;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout'] {
+  margin-right: 0.75rem;
+  padding: 0 1.25rem;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit']:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout']:hover {
+  opacity: 0.9;
+}
+
+/* The become form's own error notice reads like the login form's */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content:has([name='ddwcaf_affiliate_info_submit']) .woocommerce-error {
+  color: #1c1917;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice {
+  padding: 2rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, #e8dcc0);
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, #fffdfb 88%, var(--color-primary));
+}
+
+@media (min-width: 768px) {
+  body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice {
+    padding: 2.5rem 3rem;
+  }
+}
+
+/* The plugin's inner .woocommerce wrapper would inherit the parent's two-column account grid */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content > .woocommerce:not(.ddwcaf-affiliate-dashboard) {
+  display: block !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice svg {
+  display: block;
+  margin: 0 auto 0.75rem;
+}
+
+/* The plugin's light green tick is under 3:1 on the cream surface */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice svg path[fill='#A1C746' i] {
+  fill: #4d7c0f;
+}
