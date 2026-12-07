@@ -192,8 +192,8 @@ body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affili
   }
 }
 
-/* The plugin's inner .woocommerce wrapper would inherit the parent's two-column account grid */
-body.woocommerce-account.logged-in .woocommerce-MyAccount-content > .woocommerce:not(.ddwcaf-affiliate-dashboard) {
+/* The plugin's inner .woocommerce wrappers would inherit the parent's two-column account grid */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content > .woocommerce {
   display: block !important;
 }
 
@@ -205,4 +205,169 @@ body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affili
 /* The plugin's light green tick is under 3:1 on the cream surface */
 body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice svg path[fill='#A1C746' i] {
   fill: #4d7c0f;
+}
+
+/* Affiliate dashboard (approved affiliate): the plugin's colour variables mapped to the account palette */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard {
+  --ddwcaf-primary-color: var(--color-primary);
+  --ddwcaf-details-icon-color: var(--color-primary);
+  --ddwcaf-details-icon-wrapper-background-color: color-mix(in srgb, #fffdfb 74%, var(--color-primary));
+  --ddwcaf-details-card-background-color: color-mix(in srgb, #fffdfb 94%, var(--color-primary));
+  --ddwcaf-details-card-border-color: color-mix(in srgb, var(--color-primary) 16%, #e8dcc0);
+  --ddwcaf-details-card-text-color: var(--color-primary-dark);
+  --ddwcaf-details-card-value-color: var(--color-primary-dark);
+  --ddwcaf-table-header-background-color: color-mix(in srgb, #fffdfb 74%, var(--color-primary));
+  --ddwcaf-table-header-text-color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25rem;
+  border-bottom-color: var(--ddwcaf-details-card-border-color);
+  margin-bottom: 1.5rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--color-primary-dark);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item a:hover,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item.ddwcaf-active a {
+  color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item.ddwcaf-active a {
+  border-bottom-color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard a:focus-visible,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-statistics-value {
+  font-family: var(--font-heading);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-statistics-value-wrapper h4 {
+  font-family: inherit;
+  opacity: 1;
+}
+
+/* The stats icons carry their stroke colour as an SVG attribute */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-affiliate-statistics svg,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-affiliate-statistics svg * {
+  stroke: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-details-container {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--ddwcaf-details-card-background-color);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target {
+  box-sizing: border-box;
+  height: calc(1.6em + 1.5rem + 2px) !important;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0) !important;
+  border-radius: 0.75rem !important;
+  background: #ffffff !important;
+  color: #3d2418;
+  font-family: inherit;
+  font-size: 1rem !important;
+  line-height: 1.6;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input {
+  padding: 0 1rem 0 2.625rem !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target {
+  padding: 0 3.25rem 0 1rem !important;
+  font-weight: 500 !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input:focus,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target:focus {
+  border-color: var(--color-primary) !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container a.ddwcaf-copy-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  right: 0.25rem;
+  margin: 0;
+}
+
+/* Top products table: the orders card borders */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container {
+  --ddwcaf-details-card-border-color: color-mix(in srgb, var(--color-primary) 14%, #e8dcc0);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table {
+  width: 100%;
+  font-family: inherit;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td {
+  padding: 0.75rem 0.5rem !important;
+  font-family: inherit;
+}
+
+/* Quantity and commission columns shrink to their content; the product name takes the rest */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th:not(:first-child),
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td:not(:first-child) {
+  width: 1%;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container .ddwcaf-table-wrapper {
+    padding: 0.5rem 0.5rem 0 !important;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th,
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td {
+    padding: 0.625rem 0.375rem !important;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th {
+    font-size: 0.75rem;
+  }
+
+  /* Thumbnail above the product name, so three columns fit the phone width */
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-commissions-table td.column-product a {
+    grid-template-columns: 1fr;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-commissions-table td.column-product a img {
+    max-width: 32px;
+  }
+
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th {
+  font-size: 0.875rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td a {
+  color: var(--color-primary-dark);
 }
