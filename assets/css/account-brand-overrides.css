@@ -109,3 +109,15 @@ body.woocommerce-account #panel-register .form-row select {
   color: #3d2418;
   font-size: 1rem;
 }
+
+/* Register: affiliate opt-in tickbox and the plugin fields it reveals */
+body.woocommerce-account #live-life-affiliate-fields {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+body.woocommerce-account #reg_join_affiliate + span {
+  color: #3d2418;
+}
