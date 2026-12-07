@@ -118,6 +118,7 @@ body.woocommerce-account #live-life-affiliate-fields {
   border: 0;
 }
 
-body.woocommerce-account #reg_join_affiliate + span {
-  color: #3d2418;
+/* The Terms / 18+ rows sit 0.75rem apart; the group's own bottom margin would double that gap */
+body.woocommerce-account .live-life-affiliate-opt-in {
+  margin-top: -0.75rem;
 }
