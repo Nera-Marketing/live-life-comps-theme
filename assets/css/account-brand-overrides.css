@@ -85,3 +85,423 @@ body.woocommerce-account .woocommerce a:focus,
 body.woocommerce-account .woocommerce a:focus-visible {
   text-decoration: none !important;
 }
+
+/* Affiliate Register tab: the affiliate plugin's own registration fields, sized like the theme inputs */
+body.woocommerce-account #panel-register .form-row label[for] {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+body.woocommerce-account #panel-register .form-row abbr.required {
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+body.woocommerce-account #panel-register .form-row select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary, #9b5039) 22%, #d8c4a0);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #3d2418;
+  font-size: 1rem;
+}
+
+/* Register: affiliate opt-in tickbox and the plugin fields it reveals */
+body.woocommerce-account #live-life-affiliate-fields {
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The Terms / 18+ rows sit 0.75rem apart; the group's own bottom margin would double that gap */
+body.woocommerce-account .live-life-affiliate-opt-in {
+  margin-top: -0.75rem;
+}
+
+/* Affiliate tab (not yet an affiliate): the plugin's become-affiliate form and status screens */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote'] {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(1.6em + 1.5rem + 2px);
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #3d2418;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote']:focus {
+  border-color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit'],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout'],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-bulk-actions input[type='submit'],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-pagination .button,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_settings_submit'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: transparent;
+  background-image: linear-gradient(to right in oklab, var(--color-primary) 0%, var(--color-primary) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit'] {
+  width: 100%;
+  padding: 1rem 2rem;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout'] {
+  margin-right: 0.75rem;
+  padding: 0 1.25rem;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-bulk-actions input[type='submit'],
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-pagination .button,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_settings_submit'] {
+  padding: 0 1.25rem;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit']:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .woocommerce-info a.button[href*='action=logout']:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-bulk-actions input[type='submit']:hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-pagination .button:not(:disabled):hover,
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_settings_submit']:hover {
+  opacity: 0.9;
+}
+
+/* The become form's own error notice reads like the login form's */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content:has([name='ddwcaf_affiliate_info_submit']) .woocommerce-error {
+  color: #1c1917;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice {
+  padding: 2rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, #e8dcc0);
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, #fffdfb 88%, var(--color-primary));
+}
+
+@media (min-width: 768px) {
+  body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice {
+    padding: 2.5rem 3rem;
+  }
+}
+
+/* The plugin's inner .woocommerce wrappers would inherit the parent's two-column account grid */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content > .woocommerce {
+  display: block !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice svg {
+  display: block;
+  margin: 0 auto 0.75rem;
+}
+
+/* The plugin's light green tick is under 3:1 on the cream surface */
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content .ddwcaf-affiliate-notice svg path[fill='#A1C746' i] {
+  fill: #4d7c0f;
+}
+
+/* Affiliate dashboard (approved affiliate): the plugin's colour variables mapped to the account palette */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard {
+  --ddwcaf-primary-color: var(--color-primary);
+  --ddwcaf-details-icon-color: var(--color-primary);
+  --ddwcaf-details-icon-wrapper-background-color: color-mix(in srgb, #fffdfb 74%, var(--color-primary));
+  --ddwcaf-details-card-background-color: color-mix(in srgb, #fffdfb 94%, var(--color-primary));
+  --ddwcaf-details-card-border-color: color-mix(in srgb, var(--color-primary) 16%, #e8dcc0);
+  --ddwcaf-details-card-text-color: var(--color-primary-dark);
+  --ddwcaf-details-card-value-color: var(--color-primary-dark);
+  --ddwcaf-table-header-background-color: color-mix(in srgb, #fffdfb 74%, var(--color-primary));
+  --ddwcaf-table-header-text-color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25rem;
+  border-bottom-color: var(--ddwcaf-details-card-border-color);
+  margin-bottom: 1.5rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--color-primary-dark);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item a:hover,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item.ddwcaf-active a {
+  color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard ul.ddwcaf-dashboard-navigation .ddwcaf-dashboard-navigation-item.ddwcaf-active a {
+  border-bottom-color: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard a:focus-visible,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-statistics-value {
+  font-family: var(--font-heading);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-statistics-value-wrapper h4 {
+  font-family: inherit;
+  opacity: 1;
+}
+
+/* The stats icons carry their stroke colour as an SVG attribute */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-affiliate-statistics svg,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-affiliate-statistics svg * {
+  stroke: var(--color-primary);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-details-container {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--ddwcaf-details-card-background-color);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions :is(select, input[type='date']),
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container :is(select, input[type='text']) {
+  box-sizing: border-box;
+  height: calc(1.6em + 1.5rem + 2px) !important;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0) !important;
+  border-radius: 0.75rem !important;
+  background: #ffffff !important;
+  color: #3d2418;
+  font-family: inherit;
+  font-size: 1rem !important;
+  line-height: 1.6;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input {
+  padding: 0 1rem 0 2.625rem !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target {
+  padding: 0 3.25rem 0 1rem !important;
+  font-weight: 500 !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-input-with-icon input:focus,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container input.ddwcaf-copy-target:focus,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions :is(select, input[type='date']):focus,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container :is(select, input[type='text']):focus {
+  border-color: var(--color-primary) !important;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container a.ddwcaf-copy-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  right: 0.25rem;
+  margin: 0;
+}
+
+/* Top products table: the orders card borders */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container {
+  --ddwcaf-details-card-border-color: color-mix(in srgb, var(--color-primary) 14%, #e8dcc0);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table {
+  width: 100%;
+  font-family: inherit;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td {
+  padding: 0.75rem 0.5rem !important;
+  font-family: inherit;
+}
+
+/* Quantity and commission columns shrink to their content; the product name takes the rest */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th:not(:first-child),
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td:not(:first-child) {
+  width: 1%;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container .ddwcaf-table-wrapper {
+    padding: 0.5rem 0.5rem 0 !important;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th,
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td {
+    padding: 0.625rem 0.375rem !important;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th {
+    font-size: 0.75rem;
+  }
+
+  /* Thumbnail above the product name, so three columns fit the phone width */
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-commissions-table td.column-product a {
+    grid-template-columns: 1fr;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-commissions-table td.column-product a img {
+    max-width: 32px;
+  }
+
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table th {
+  font-size: 0.875rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container table.ddwcaf-table td a {
+  color: var(--color-primary-dark);
+}
+
+/* Affiliate dashboard Commissions, Visits and Payouts: filters, tables and pager like the account orders list */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) {
+  --ddwcaf-table-header-background-color: transparent;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions {
+  float: none;
+  margin-bottom: 1rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions label {
+  margin: 0;
+  vertical-align: baseline;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions select,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions input[type='date'] {
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 1rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions select,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions input[type='submit'] {
+  flex: 1 1 100%;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions input[type='date'] {
+  flex: 1 1 0;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions input[type='submit'] {
+  margin: 0 !important;
+}
+
+@media (min-width: 768px) {
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions select {
+    flex: 0 1 12rem;
+  }
+
+  body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions input[type='submit'] {
+    flex: 0 0 auto;
+  }
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) .ddwcaf-table-wrapper {
+  overflow-x: auto;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) table.ddwcaf-table thead tr {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, #fffdfb 72%, var(--color-primary)) 0%,
+    color-mix(in srgb, #fffdfb 62%, var(--color-primary)) 100%
+  );
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) table.ddwcaf-table th:not(:first-child),
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) table.ddwcaf-table td:not(:first-child) {
+  width: auto;
+  white-space: normal;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table-container:has(> .ddwcaf-bulk-actions) table.ddwcaf-table td {
+  border-top-color: var(--ddwcaf-details-card-border-color);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-table .ddwcaf-status {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: calc(infinity * 1px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-pagination .button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Affiliate dashboard Settings: withdrawal details card */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper {
+  padding: 1.5rem;
+  border-color: var(--ddwcaf-details-card-border-color);
+  border-radius: 0.75rem;
+  background-color: var(--ddwcaf-details-card-background-color);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container :is(select, input[type='text']) {
+  width: 100%;
+  padding: 0 1rem;
+}

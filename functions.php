@@ -28,6 +28,8 @@ require_once get_stylesheet_directory() . '/inc/lfw-winners-data.php';
 require_once get_stylesheet_directory() . '/inc/winners-dynamic.php';
 require_once get_stylesheet_directory() . '/inc/page-seed.php';
 require_once get_stylesheet_directory() . '/inc/fill-competition-slots.php';
+require_once get_stylesheet_directory() . '/inc/affiliate-dashboard-login.php';
+require_once get_stylesheet_directory() . '/inc/affiliate-registration.php';
 
 /**
  * Enable Excerpt on Pages so hero subtitles can be edited in the page editor.
