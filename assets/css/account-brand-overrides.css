@@ -127,9 +127,9 @@ body.woocommerce-account .live-life-affiliate-opt-in {
 body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote'] {
   box-sizing: border-box;
   width: 100%;
-  height: calc(1.6em + 1.5rem + 2px);
+  height: calc(1.6em + 1.5rem + 4px);
   padding: 0.75rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0);
+  border: 2px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0);
   border-radius: 0.75rem;
   background-color: #ffffff;
   color: #3d2418;
@@ -140,6 +140,8 @@ body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='h
 
 body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote']:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  outline: none;
 }
 
 body.woocommerce-account.logged-in .woocommerce-MyAccount-content [name='ddwcaf_affiliate_info_submit'],
@@ -293,8 +295,8 @@ body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-fiel
 body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions :is(select, input[type='date']),
 body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container :is(select, input[type='text']) {
   box-sizing: border-box;
-  height: calc(1.6em + 1.5rem + 2px) !important;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0) !important;
+  height: calc(1.6em + 1.5rem + 4px) !important;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 22%, #d8c4a0) !important;
   border-radius: 0.75rem !important;
   background: #ffffff !important;
   color: #3d2418;
@@ -317,6 +319,42 @@ body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-fiel
 body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions :is(select, input[type='date']):focus,
 body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container :is(select, input[type='text']):focus {
   border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+  outline: none;
+}
+
+/* Native selects: the same small grey caret as the address form's country select */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-bulk-actions select:not([multiple]),
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-container select:not([multiple]),
+body.woocommerce-account.logged-in .woocommerce-MyAccount-content select[name='how_promote'] {
+  appearance: none;
+  padding-right: 2.5rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23888'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1rem center !important;
+  background-size: 8px 5px !important;
+}
+
+/* Settings headings read like the Account details section titles */
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper h3,
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper h3 {
+  font-size: 1.25rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper h4 {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+}
+
+body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-settings-details-wrapper hr {
+  margin: 0 0 1rem;
 }
 
 body.woocommerce-account.logged-in .ddwcaf-affiliate-dashboard .ddwcaf-copy-field-container a.ddwcaf-copy-trigger {
