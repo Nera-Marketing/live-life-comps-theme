@@ -85,3 +85,27 @@ body.woocommerce-account .woocommerce a:focus,
 body.woocommerce-account .woocommerce a:focus-visible {
   text-decoration: none !important;
 }
+
+/* Affiliate Register tab: the affiliate plugin's own registration fields, sized like the theme inputs */
+body.woocommerce-account #panel-register .form-row label[for] {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+body.woocommerce-account #panel-register .form-row abbr.required {
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+body.woocommerce-account #panel-register .form-row select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary, #9b5039) 22%, #d8c4a0);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #3d2418;
+  font-size: 1rem;
+}
