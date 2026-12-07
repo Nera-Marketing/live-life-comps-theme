@@ -353,6 +353,7 @@ $active_tab = isset($_GET['action']) && $_GET['action'] === 'register' ? 'regist
 					<?php do_action('woocommerce_register_form'); ?>
 
 					<?php wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce'); ?>
+					<input type="hidden" name="<?php echo esc_attr(LIVE_LIFE_REGISTER_FORM_FIELD); ?>" value="1" />
 
 					<!-- Submit -->
 					<button

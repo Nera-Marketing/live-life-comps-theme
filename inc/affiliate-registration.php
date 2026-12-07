@@ -2,8 +2,10 @@
 /**
  * WooCommerce Register form: the affiliate plugin's registration fields sit behind
  * an opt-in "Join our affiliate program" tickbox, so an unticked sign-up stays a
- * normal customer. Shown only while the plugin's "fields on WooCommerce
- * registration" setting is on.
+ * normal customer. Shown only while the plugin is enabled and its "fields on
+ * WooCommerce registration" setting is on. The role gate applies only to POSTs
+ * from the theme's Register form (they carry a hidden marker field); other
+ * register forms, such as the plugin's own shortcode form, keep the role they post.
  */
 
 if (!defined('ABSPATH')) {
@@ -11,10 +13,13 @@ if (!defined('ABSPATH')) {
 }
 
 const LIVE_LIFE_JOIN_AFFILIATE_FIELD = 'live_life_join_affiliate';
+const LIVE_LIFE_REGISTER_FORM_FIELD = 'live_life_register_form';
 
 function live_life_affiliate_fields_on_registration(): bool
 {
-  return !empty(get_option('_ddwcaf_fields_enabled_on_woocommerce_registration'));
+  // The plugin fills this config only while it is active, and loads its front hooks only when enabled.
+  return !empty($GLOBALS['ddwcaf_configuration']['enabled']) &&
+    !empty(get_option('_ddwcaf_fields_enabled_on_woocommerce_registration'));
 }
 
 /**
@@ -48,14 +53,15 @@ function live_life_affiliate_registration_fields_without_duplicates($pre)
 
 /**
  * The plugin's registration hooks turn any sign-up that posts its hidden role
- * into an affiliate. Only a ticked opt-in while the setting is on keeps the
- * role; otherwise it is dropped before WooCommerce processes the registration
- * (wp_loaded, priority 20), so the plugin treats the sign-up as a customer.
+ * into an affiliate. On a POST from the theme's Register form, only a ticked
+ * opt-in while the opt-in is available keeps the role; otherwise it is dropped
+ * before WooCommerce processes the registration (wp_loaded, priority 20), so the
+ * plugin treats the sign-up as a customer.
  */
 add_action(
   'wp_loaded',
   function (): void {
-    if (!isset($_POST['_ddwcaf_user_role'], $_POST['woocommerce-register-nonce'])) {
+    if (!isset($_POST['_ddwcaf_user_role'], $_POST['woocommerce-register-nonce'], $_POST[LIVE_LIFE_REGISTER_FORM_FIELD])) {
       return;
     }
     if (live_life_affiliate_fields_on_registration() && !empty($_POST[LIVE_LIFE_JOIN_AFFILIATE_FIELD])) {
